@@ -1,0 +1,27 @@
+<?php
+
+namespace Database\Factories;
+
+use App\Models\Favorite;
+use App\Models\User;
+use Database\Factories\Concerns\CyclesPokemonIds;
+use Illuminate\Database\Eloquent\Factories\Factory;
+
+/**
+ * @extends Factory<Favorite>
+ */
+class FavoriteFactory extends Factory
+{
+    use CyclesPokemonIds;
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function definition(): array
+    {
+        return [
+            'user_id' => User::factory(),
+            'pokemon_id' => $this->nextPokemonId(),
+        ];
+    }
+}
