@@ -9,6 +9,10 @@ use Symfony\Component\HttpFoundation\Response;
 /**
  * Renders the shared `errors/Error` Inertia page with the right HTTP status.
  */
+
+/**
+ * comment
+ */
 final class ErrorPage
 {
     public static function response(Request $request, int $status, string $title, string $message, bool $retryable = false): Response
